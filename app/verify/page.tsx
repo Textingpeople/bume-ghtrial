@@ -89,6 +89,9 @@ function VerifyPageContent() {
           style={{ borderColor: '#E5E7EB' }}
         />
         {error && <p className="text-red-500 text-sm mb-3">{error}</p>}
+        <p className="text-xs text-gray-400 text-center mb-4 leading-relaxed">
+          By confirming, you verify this number for your GH Trial account. If you opted in to SMS notifications, message and data rates may apply. Reply STOP to opt out, HELP for help.
+        </p>
         <button
           onClick={handleConfirm}
           disabled={isRedirecting}

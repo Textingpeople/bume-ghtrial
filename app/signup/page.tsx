@@ -48,12 +48,13 @@ function StepDots({ current, total }: { current: number; total: number }) {
 
 export default function SignupPage() {
   const [step, setStep] = useState(0);
-  const [formData, setFormData] = useState({ name: '', email: '', company: '', role: '', employeeId: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', company: '', role: '', employeeId: '', phone: '' });
   const [emailError, setEmailError] = useState('');
   const [employeeIdError, setEmployeeIdError] = useState('');
   const [validEmployeeId, setValidEmployeeId] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [smsOptIn, setSmsOptIn] = useState(false);
 
   useEffect(() => {
     setValidEmployeeId(generateEmployeeId());
@@ -109,10 +110,10 @@ export default function SignupPage() {
           <div className="relative z-10">
             <p className="text-xs font-semibold uppercase tracking-widest mb-8 opacity-60 text-white">Employee Access</p>
             <h2 className="text-4xl font-extrabold text-white leading-tight mb-6">
-              Legal protection for every employee.
+              Access to legal benefits for every employee.
             </h2>
             <p className="text-white opacity-70 text-base leading-relaxed max-w-xs">
-              Connect your employee account to access your GH Trial benefits — provided by your employer.
+              Connect your employee account to access your GH Trial AI-powered legal information benefit — provided by your employer.
             </p>
           </div>
           <div className="relative z-10 space-y-4">
@@ -152,10 +153,16 @@ export default function SignupPage() {
                   </svg>
                 </div>
                 <h2 className="text-3xl font-extrabold mb-4" style={{ color: '#E8622A' }}>You're all set!</h2>
-                <p className="text-lg mb-8 text-gray-500">Your GH Trial account is active. Check your email for next steps to access your legal benefits.</p>
+                <p className="text-lg mb-4 text-gray-500">Your GH Trial account is active. Check your email for next steps to access your legal information benefit.</p>
+                {smsOptIn && (
+                  <p className="text-xs mb-6 text-gray-400">You&apos;re opted in to receive SMS account notifications. Reply STOP at any time to opt out.</p>
+                )}
                 <Link href="/" className="inline-block text-white font-bold px-8 py-3 rounded-xl transition-opacity hover:opacity-90" style={{ backgroundColor: '#E8622A' }}>
                   Back to Home
                 </Link>
+                <p className="mt-10 max-w-xs mx-auto text-xs text-gray-400 leading-relaxed">
+                  GH Trial is an AI-powered legal information service and is not a law firm. GH Trial does not provide legal advice or legal representation, and using GH Trial does not create an attorney-client relationship.
+                </p>
               </div>
             ) : (
               <>
@@ -213,7 +220,7 @@ export default function SignupPage() {
                     <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#E8622A' }}>Step 2 of 3 — Employee Verification</p>
                     <h1 className="text-3xl font-extrabold mb-2 text-gray-900">Verify your access.</h1>
                     <p className="text-gray-500 text-sm leading-relaxed mb-8">
-                      Enter the Employee ID from your HR onboarding email to connect your account to your employer's GH Trial plan.
+                      Enter the Employee ID from your HR onboarding email to connect your account to your employer&apos;s GH Trial legal information benefit.
                     </p>
                     <div className="space-y-5">
                       <div>
@@ -284,8 +291,20 @@ export default function SignupPage() {
                       </div>
                     </div>
 
-                    {/* Terms only — no SMS */}
-                    <div className="flex items-start gap-3 mb-6">
+                    {/* Phone (optional, used only if SMS opt-in is selected below) */}
+                    <div className="mb-6">
+                      <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-gray-500">Mobile Phone (optional)</label>
+                      <input
+                        type="tel" name="phone" value={formData.phone} onChange={handleChange}
+                        placeholder="(555) 555-5555"
+                        className="w-full px-4 py-3 rounded-xl text-sm border focus:outline-none"
+                        style={{ borderColor: '#E5E7EB', color: '#111827' }}
+                      />
+                      <p className="text-xs text-gray-400 mt-1">Only needed if you&apos;d like to receive text message notifications below.</p>
+                    </div>
+
+                    {/* Terms — required */}
+                    <div className="flex items-start gap-3 mb-4">
                       <input
                         type="checkbox" id="termsAgreement" required
                         className="mt-1 w-4 h-4 rounded flex-shrink-0"
@@ -296,6 +315,22 @@ export default function SignupPage() {
                         <Link href="/privacy" className="underline" style={{ color: '#E8622A' }}>Privacy Policy</Link>
                         {' '}and{' '}
                         <Link href="/terms" className="underline" style={{ color: '#E8622A' }}>Terms of Service</Link>. *
+                      </label>
+                    </div>
+
+                    {/* SMS opt-in — separate, unchecked by default, optional */}
+                    <div className="flex items-start gap-3 mb-6 p-4 rounded-xl" style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB' }}>
+                      <input
+                        type="checkbox" id="smsOptIn" checked={smsOptIn}
+                        onChange={(e) => setSmsOptIn(e.target.checked)}
+                        className="mt-1 w-4 h-4 rounded flex-shrink-0"
+                        style={{ accentColor: '#E8622A' }}
+                      />
+                      <label htmlFor="smsOptIn" className="text-xs text-gray-500 leading-relaxed">
+                        Yes, send me text messages from GH Trial, including automated account notifications and reminders, at the mobile number provided above. Message and data rates may apply. Message frequency varies. Reply STOP to opt out at any time, or HELP for help. Consent is not a condition of enrollment. See our{' '}
+                        <Link href="/sms-terms" className="underline" style={{ color: '#E8622A' }}>SMS Terms</Link>
+                        {' '}and{' '}
+                        <Link href="/privacy" className="underline" style={{ color: '#E8622A' }}>Privacy Policy</Link>.
                       </label>
                     </div>
 

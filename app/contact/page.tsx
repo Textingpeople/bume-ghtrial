@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { BUSINESS } from '../lib/business';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
@@ -77,12 +78,16 @@ export default function ContactPage() {
               <div className="space-y-4">
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>Email</h3>
-                  <a href="mailto:support@ghtrial.com" className="text-base font-medium hover:underline" style={{ color: '#E8622A' }}>support@ghtrial.com</a>
+                  <a href={`mailto:${BUSINESS.email}`} className="text-base font-medium hover:underline" style={{ color: '#E8622A' }}>{BUSINESS.email}</a>
                   <p className="text-sm mt-1" style={{ color: '#6B7280' }}>Response within 1–2 business days</p>
                 </div>
                 <div>
+                  <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>Phone</h3>
+                  <a href={`tel:${BUSINESS.phoneE164}`} className="text-base font-medium hover:underline" style={{ color: '#E8622A' }}>{BUSINESS.phoneDisplay}</a>
+                </div>
+                <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>Mailing Address</h3>
-                  <p style={{ color: '#6B7280' }}>GH Trial<br />838 Walker Rd Ste 21-2<br />Dover, DE 19904-2751</p>
+                  <p style={{ color: '#6B7280' }}>{BUSINESS.displayName}<br />{BUSINESS.address.line1}<br />{BUSINESS.address.line2}</p>
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold uppercase tracking-wide mb-1" style={{ color: '#9CA3AF' }}>SMS Support</h3>
@@ -99,7 +104,7 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold mb-1" style={{ color: '#1F2937' }}>Will my info be shared?</h3>
-                  <p className="text-sm" style={{ color: '#6B7280' }}>No. We do not sell or share your mobile number with third parties for marketing. See our <a href="/privacy" className="font-medium hover:underline" style={{ color: '#E8622A' }}>Privacy Policy</a>.</p>
+                  <p className="text-sm" style={{ color: '#6B7280' }}>No. We do not sell or share your mobile number with third parties for marketing. See our <a href="/privacy" className="font-medium hover:underline" style={{ color: '#E8622A' }}>Privacy Policy</a> and <a href="/sms-terms" className="font-medium hover:underline" style={{ color: '#E8622A' }}>SMS Terms</a>.</p>
                 </div>
               </div>
             </div>

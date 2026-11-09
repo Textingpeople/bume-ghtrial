@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Shield, Users, CheckCircle, Scale, Heart, Home, FileText, Briefcase } from 'lucide-react';
+import { Shield, CheckCircle, Scale, FileText, Sparkles } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 
@@ -16,10 +16,10 @@ export default function AboutPage() {
             About GH Trial
           </div>
           <h1 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 800, fontSize: 'clamp(2.25rem, 5vw, 3.5rem)', color: '#1C2E5B', lineHeight: 1.1, marginBottom: '1.5rem' }}>
-            Legal protection shouldn&apos;t be a luxury.
+            Legal information shouldn&apos;t be a luxury.
           </h1>
           <p style={{ fontSize: '1.15rem', color: '#26334A', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-            GH Trial was founded on a simple belief: every employee deserves access to quality legal support — regardless of their income or employer size.
+            GH Trial was founded on a simple belief: every employee deserves access to plain-language legal information — regardless of their employer&apos;s size. GH Trial is an AI-powered legal information platform, offered as an employee benefit through enrolled employers.
           </p>
         </div>
       </section>
@@ -33,10 +33,10 @@ export default function AboutPage() {
                 Our mission
               </h2>
               <p style={{ fontSize: '1rem', color: '#26334A', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                Everyday legal matters — from landlord disputes and traffic violations to family law and estate planning — affect employees across all income levels. Yet most never seek help because they can&apos;t afford it.
+                Everyday legal matters — from landlord disputes and traffic questions to family matters and estate planning basics — affect employees across all income levels. Plain-language legal information isn&apos;t always easy to find.
               </p>
               <p style={{ fontSize: '1rem', color: '#26334A', lineHeight: 1.8, marginBottom: '1.25rem' }}>
-                GH Trial partners with employers to offer legal benefit plans that give every employee access to legal support — at no out-of-pocket cost to them.
+                GH Trial partners with employers to offer an AI-powered legal information benefit that gives every enrolled employee access to legal benefits as part of their workplace benefits package.
               </p>
               <p style={{ fontSize: '1rem', color: '#26334A', lineHeight: 1.8 }}>
                 The result: employees who feel supported, and employers who demonstrate they genuinely care about their team&apos;s wellbeing.
@@ -44,14 +44,14 @@ export default function AboutPage() {
             </div>
             <div className="rounded-2xl p-10" style={{ backgroundColor: '#1C2E5B' }}>
               <h3 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '1.4rem', color: 'white', marginBottom: '2rem' }}>
-                Why it matters
+                How GH Trial helps
               </h3>
               <div className="space-y-6">
                 {[
-                  { icon: Users, stat: 'Most employees', label: 'face at least one legal issue each year' },
-                  { icon: Briefcase, stat: 'Unresolved legal stress', label: 'is a leading cause of workplace distraction' },
-                  { icon: Shield, stat: 'Legal benefits', label: 'are among the most valued employee perks' },
-                  { icon: Scale, stat: 'Cost barriers', label: 'prevent most employees from seeking legal help' },
+                  { icon: Sparkles, stat: 'AI-powered assistant', label: 'explains everyday legal topics in plain language' },
+                  { icon: FileText, stat: 'Document organization', label: 'checklists, templates, and next steps for common matters' },
+                  { icon: Shield, stat: 'Automated notifications', label: 'reminders and account updates, sent automatically' },
+                  { icon: Scale, stat: 'Attorney referrals', label: 'pointers to licensed attorneys and legal aid resources' },
                 ].map((item) => (
                   <div key={item.label} className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(233,99,43,0.2)' }}>
@@ -69,25 +69,25 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Coverage */}
+      {/* Topics */}
       <section className="py-24" style={{ backgroundColor: '#F8F5F1' }}>
         <div className="max-w-6xl mx-auto px-6 lg:px-12">
           <h2 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: '#1C2E5B', marginBottom: '1rem', textAlign: 'center' }}>
-            Comprehensive legal coverage
+            Access to legal benefits for every employee
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#26334A', textAlign: 'center', marginBottom: '3rem', lineHeight: 1.7 }}>
-            From everyday legal needs to more complex matters — GH Trial helps employees navigate life&apos;s legal challenges.
+            GH Trial&apos;s AI-powered assistant helps employees understand everyday legal topics in plain language.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
-              'Wills & estate planning',
-              'Traffic & license issues',
-              'Family law & divorce',
-              'Real estate transactions',
-              'Identity theft defense',
-              'Consumer protection',
-              'Immigration assistance',
-              'Civil lawsuit defense',
+              'Estate planning basics',
+              'Traffic matters',
+              'Family matters',
+              'Housing & leases',
+              'Identity theft information',
+              'Consumer rights',
+              'Document checklists & templates',
+              'Attorney & legal aid referrals',
             ].map((item) => (
               <div key={item} className="flex items-center gap-3 p-4 bg-white rounded-xl border" style={{ borderColor: '#E8E4DF' }}>
                 <CheckCircle className="w-4 h-4 flex-shrink-0" style={{ color: '#E9632B' }} />
@@ -105,7 +105,7 @@ export default function AboutPage() {
             Built for employers who care
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#26334A', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-            GH Trial is a voluntary employee benefit — simple to administer, and meaningful to employees. Add it to your benefits package and give your team the protection they deserve.
+            GH Trial is a voluntary employee benefit — simple to administer, and meaningful to employees. Add it to your benefits package and give your team access to legal information when they need it.
           </p>
           <Link
             href="/signup"
@@ -114,6 +114,9 @@ export default function AboutPage() {
           >
             Request a Proposal
           </Link>
+          <p className="mt-8 max-w-xl mx-auto" style={{ fontSize: '0.8rem', color: '#26334A', opacity: 0.7, lineHeight: 1.6 }}>
+            GH Trial is an AI-powered legal information service and is not a law firm. GH Trial does not provide legal advice or legal representation, and use of GH Trial does not create an attorney-client relationship.
+          </p>
         </div>
       </section>
 

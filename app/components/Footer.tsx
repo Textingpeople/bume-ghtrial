@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
+import { BUSINESS } from '../lib/business';
 
 export default function Footer() {
   return (
@@ -19,12 +20,13 @@ export default function Footer() {
               />
             </div>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: '280px', fontFamily: 'Inter, sans-serif' }}>
-              Legal protection for every employee. Better outcomes for employers.
+              Access to legal benefits for every employee. Better outcomes for employers.
             </p>
             <p className="mt-4 text-sm" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'Inter, sans-serif' }}>
-              support@ghtrial.com<br />
-              838 Walker Rd Ste 21-2<br />
-              Dover, DE 19904-2751
+              <a href={`mailto:${BUSINESS.email}`} style={{ color: 'inherit' }}>{BUSINESS.email}</a><br />
+              <a href={`tel:${BUSINESS.phoneE164}`} style={{ color: 'inherit' }}>{BUSINESS.phoneDisplay}</a><br />
+              {BUSINESS.address.line1}<br />
+              {BUSINESS.address.line2}
             </p>
           </div>
 
@@ -53,6 +55,7 @@ export default function Footer() {
               {[
                 { label: 'Privacy Policy', href: '/privacy' },
                 { label: 'Terms of Service', href: '/terms' },
+                { label: 'SMS Terms', href: '/sms-terms' },
               ].map(item => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'Inter, sans-serif' }}>
@@ -65,8 +68,11 @@ export default function Footer() {
         </div>
 
         <div className="pt-8" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+          <p className="text-center mb-4" style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.75rem', lineHeight: 1.6, maxWidth: '640px', margin: '0 auto 1rem' }}>
+            GH Trial is an AI-powered legal information service and is not a law firm. GH Trial does not provide legal advice or legal representation, and use of GH Trial does not create an attorney-client relationship. GH Trial is available only to employees of enrolled employers.
+          </p>
           <p className="text-center text-sm" style={{ color: 'rgba(255,255,255,0.35)', fontFamily: 'Inter, sans-serif' }}>
-            &copy; {new Date().getFullYear()} GH Trial. All rights reserved.
+            &copy; {new Date().getFullYear()} {BUSINESS.displayName}. All rights reserved. {BUSINESS.legalName}.
           </p>
         </div>
       </div>
