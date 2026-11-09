@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { BUSINESS } from '../lib/business';
+import { SMS_PROGRAM_NAME, SMS_MESSAGE_TYPES, SMS_NOT_INCLUDED, SMS_PRIVACY_NOTE, SMS_DISCLOSURES, SMS_SAMPLE_MESSAGES } from '../lib/smsProgram';
+
+export const metadata: Metadata = {
+  title: 'SMS Terms — GH Trial',
+};
 
 export default function SmsTermsPage() {
   return (
@@ -21,42 +27,41 @@ export default function SmsTermsPage() {
           </div>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>1. Program Description</h2>
-          <p className="mb-6" style={{ color: '#6B7280' }}>
-            {BUSINESS.legalName} d/b/a {BUSINESS.displayName} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) offers an SMS program to employees of enrolled employers who separately and affirmatively opt in during enrollment or account setup. The program sends two categories of messages:
+          <p className="mb-4" style={{ color: '#6B7280' }}>
+            {BUSINESS.legalName} d/b/a {BUSINESS.displayName} (&quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) offers the <strong>{SMS_PROGRAM_NAME}</strong> program — automated Account Notifications only — to employees of enrolled employers who separately and affirmatively opt in during enrollment or account setup. Message types include:
           </p>
-          <ul className="list-disc pl-6 mb-6 space-y-2" style={{ color: '#6B7280' }}>
-            <li><strong>Account Notifications</strong> — e.g., enrollment confirmations, verification codes, benefit activation reminders, and automated account updates.</li>
-            <li><strong>Customer Care</strong> — e.g., responses to support requests you initiate.</li>
+          <ul className="list-disc pl-6 mb-4 space-y-2" style={{ color: '#6B7280' }}>
+            {SMS_MESSAGE_TYPES.map((t) => <li key={t}>{t}</li>)}
           </ul>
+          <p className="mb-6 text-sm" style={{ color: '#6B7280' }}>{SMS_NOT_INCLUDED}</p>
+          <p className="mb-6 text-sm" style={{ color: '#6B7280' }}>{SMS_PRIVACY_NOTE}</p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>2. How to Opt In</h2>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            You may opt in by checking the SMS consent checkbox during account enrollment at {BUSINESS.website}/signup, or by texting in to a number we provide. Opting in is optional and is not a condition of enrolling in or using GH Trial.
+            You may opt in by checking the SMS consent checkbox during account enrollment at {BUSINESS.website}/signup. Opting in is optional and is not a condition of purchase.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>3. Sample Messages</h2>
           <ul className="list-disc pl-6 mb-6 space-y-2" style={{ color: '#6B7280' }}>
-            <li>&quot;GH Trial: Your account is now active. Reply HELP for help, STOP to opt out.&quot;</li>
-            <li>&quot;GH Trial: This is a reminder to complete your enrollment. Reply STOP to opt out.&quot;</li>
-            <li>&quot;GH Trial: Your verification code is 123456. Reply STOP to opt out.&quot;</li>
+            {SMS_SAMPLE_MESSAGES.map((m) => <li key={m}>&quot;{m}&quot;</li>)}
           </ul>
 
-          <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>4. Message Frequency, Rates &amp; Opt-Out</h2>
+          <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>4. Disclosures</h2>
           <ul className="list-disc pl-6 mb-6 space-y-2" style={{ color: '#6B7280' }}>
-            <li>Message frequency varies based on your account activity and notification preferences.</li>
-            <li>Message and data rates may apply, as determined by your mobile carrier.</li>
-            <li>To opt out at any time, reply <strong>STOP</strong> to any message. You will receive one final confirmation message.</li>
-            <li>To get help, reply <strong>HELP</strong> to any message, or contact us at {BUSINESS.email} or <a href={`tel:${BUSINESS.phoneE164}`} style={{ color: '#E8622A' }}>{BUSINESS.phoneDisplay}</a>.</li>
+            {SMS_DISCLOSURES.map((d) => <li key={d}>{d}</li>)}
           </ul>
+          <p className="mb-6" style={{ color: '#6B7280' }}>
+            To opt out at any time, reply <strong>STOP</strong>. To resubscribe, reply <strong>START</strong>. For help, reply <strong>HELP</strong>, or contact us at {BUSINESS.email} or <a href={`tel:${BUSINESS.phoneE164}`} style={{ color: '#E8622A' }}>{BUSINESS.phoneDisplay}</a>.
+          </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>5. Carrier Liability</h2>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            Carriers are not liable for delayed or undelivered messages. Supported carriers may change at any time without notice.
+            Carriers are not liable for delayed or undelivered messages.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>6. Privacy</h2>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            <strong>No mobile information will be shared with or sold to third parties or affiliates for marketing or promotional purposes.</strong> All other categories of personal information exchange are described in our <a href="/privacy" style={{ color: '#E8622A' }}>Privacy Policy</a>, which also governs your use of the SMS program.
+            No mobile information will be shared with or sold to third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties. See our <a href="/privacy" style={{ color: '#E8622A' }}>Privacy Policy</a>, which also governs your use of the SMS program.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>7. Contact</h2>

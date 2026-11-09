@@ -32,7 +32,7 @@ export default function Navbar() {
             ))}
             <Link href="/signup" className="ml-4 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-90"
               style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif' }}>
-              Request a Proposal
+              Book a Demo
             </Link>
           </div>
           <button className="md:hidden p-2 rounded-lg" onClick={() => setMobileOpen(!mobileOpen)} style={{ color: '#1C2E5B' }}>
@@ -50,7 +50,7 @@ export default function Navbar() {
               ))}
               <Link href="/signup" className="block mt-3 px-4 py-3 rounded-xl text-sm font-semibold text-white text-center"
                 style={{ backgroundColor: '#E9632B' }} onClick={() => setMobileOpen(false)}>
-                Request a Proposal
+                Book a Demo
               </Link>
             </div>
           </div>

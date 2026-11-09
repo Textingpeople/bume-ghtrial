@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Shield, CheckCircle, Scale, FileText, Sparkles } from 'lucide-react';
+import { Shield, CheckCircle, Scale, FileText, Sparkles, XCircle } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+
+export const metadata: Metadata = {
+  title: 'About — GH Trial',
+};
 
 export default function AboutPage() {
   return (
@@ -19,7 +24,7 @@ export default function AboutPage() {
             Legal information shouldn&apos;t be a luxury.
           </h1>
           <p style={{ fontSize: '1.15rem', color: '#26334A', maxWidth: '600px', margin: '0 auto', lineHeight: 1.7 }}>
-            GH Trial was founded on a simple belief: every employee deserves access to plain-language legal information — regardless of their employer&apos;s size. GH Trial is an AI-powered legal information platform, offered as an employee benefit through enrolled employers.
+            GH Trial helps employees understand everyday legal topics and find the right help. GH Trial is an AI-powered legal information platform, offered as an employee benefit through enrolled employers.
           </p>
         </div>
       </section>
@@ -98,6 +103,52 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* What GH Trial is — and isn't */}
+      <section className="py-24" style={{ backgroundColor: '#FFFFFF' }}>
+        <div className="max-w-6xl mx-auto px-6 lg:px-12">
+          <h2 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: 'clamp(1.75rem, 3.5vw, 2.5rem)', color: '#1C2E5B', marginBottom: '2rem', textAlign: 'center' }}>
+            What GH Trial is — and isn&apos;t
+          </h2>
+          <div className="grid md:grid-cols-2 gap-8">
+            <div className="rounded-2xl p-8" style={{ backgroundColor: '#DCE8E2' }}>
+              <h3 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '1.1rem', color: '#1C2E5B', marginBottom: '1rem' }}>GH Trial IS</h3>
+              <ul className="space-y-3">
+                {[
+                  'An AI-powered legal information platform',
+                  'An employee benefit offered through employers',
+                  'Plain-language explanations, checklists, and document organizers',
+                  'Referrals to licensed attorneys and legal aid',
+                  'Automated account alerts',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: '#1C2E5B' }} />
+                    <span style={{ fontSize: '0.9rem', color: '#26334A' }}>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="rounded-2xl p-8" style={{ backgroundColor: '#F8F5F1', border: '1px solid #E8E4DF' }}>
+              <h3 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '1.1rem', color: '#1C2E5B', marginBottom: '1rem' }}>GH Trial IS NOT</h3>
+              <ul className="space-y-3">
+                {[
+                  'A law firm',
+                  'A provider of legal advice or representation',
+                  'An insurance or prepaid legal plan',
+                  'A debt relief or collections service',
+                  'A public or consumer signup service',
+                  'A sender of marketing texts',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <XCircle className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: '#E9632B' }} />
+                    <span style={{ fontSize: '0.9rem', color: '#26334A' }}>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* For Employers */}
       <section className="py-24" style={{ backgroundColor: '#FFFFFF' }}>
         <div className="max-w-4xl mx-auto px-6 lg:px-12 text-center">
@@ -112,11 +163,19 @@ export default function AboutPage() {
             className="inline-block px-8 py-4 rounded-xl font-semibold text-white text-lg transition-opacity hover:opacity-90"
             style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif' }}
           >
-            Request a Proposal
+            Book a Demo
           </Link>
           <p className="mt-8 max-w-xl mx-auto" style={{ fontSize: '0.8rem', color: '#26334A', opacity: 0.7, lineHeight: 1.6 }}>
             GH Trial is an AI-powered legal information service and is not a law firm. GH Trial does not provide legal advice or legal representation, and use of GH Trial does not create an attorney-client relationship.
           </p>
+          <div className="mt-8 max-w-xl mx-auto p-5 rounded-xl text-left" style={{ backgroundColor: '#FEF2F2', border: '1px solid #FECACA' }}>
+            <p className="text-sm mb-2" style={{ color: '#991B1B' }}>
+              If you have a court date, filing deadline, arrest, or other urgent legal matter, contact a licensed attorney or your local legal aid office right away. In an emergency, call 911.
+            </p>
+            <p className="text-sm" style={{ color: '#991B1B' }}>
+              GH Trial&apos;s assistant uses artificial intelligence. AI responses can contain errors. Always verify important information with a licensed attorney.
+            </p>
+          </div>
         </div>
       </section>
 

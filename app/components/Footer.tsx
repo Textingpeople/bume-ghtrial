@@ -20,7 +20,7 @@ export default function Footer() {
               />
             </div>
             <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '0.9rem', lineHeight: 1.7, maxWidth: '280px', fontFamily: 'Inter, sans-serif' }}>
-              Access to legal benefits for every employee. Better outcomes for employers.
+              Access to legal benefits for every employee.
             </p>
             <p className="mt-4 text-sm" style={{ color: 'rgba(255,255,255,0.45)', fontFamily: 'Inter, sans-serif' }}>
               <a href={`mailto:${BUSINESS.email}`} style={{ color: 'inherit' }}>{BUSINESS.email}</a><br />
@@ -36,7 +36,7 @@ export default function Footer() {
             <ul className="space-y-3">
               {[
                 { label: 'About Us', href: '/about' },
-                { label: 'Request a Proposal', href: '/signup' },
+                { label: 'Book a Demo', href: '/signup' },
                 { label: 'Contact Us', href: '/contact' },
               ].map(item => (
                 <li key={item.href}>
@@ -56,6 +56,8 @@ export default function Footer() {
                 { label: 'Privacy Policy', href: '/privacy' },
                 { label: 'Terms of Service', href: '/terms' },
                 { label: 'SMS Terms', href: '/sms-terms' },
+                { label: 'SMS Program Summary', href: '/sms-compliance' },
+                { label: 'Contact', href: '/contact' },
               ].map(item => (
                 <li key={item.href}>
                   <Link href={item.href} className="text-sm hover:text-white transition-colors" style={{ color: 'rgba(255,255,255,0.6)', fontFamily: 'Inter, sans-serif' }}>

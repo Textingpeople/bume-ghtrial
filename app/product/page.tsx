@@ -1,7 +1,12 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { CheckCircle, Scale, Shield, Users, FileText, Home, Heart, BookOpen, Sparkles } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+
+export const metadata: Metadata = {
+  title: 'Product — GH Trial',
+};
 
 export default function ProductPage() {
   return (
@@ -23,7 +28,7 @@ export default function ProductPage() {
           </p>
           <Link href="/signup" className="inline-block px-8 py-4 rounded-xl font-semibold text-white text-lg transition-opacity hover:opacity-90"
             style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif' }}>
-            Request a Proposal
+            Book a Demo
           </Link>
         </div>
       </section>
@@ -101,16 +106,16 @@ export default function ProductPage() {
                 Why employers choose GH Trial
               </h2>
               <p style={{ fontSize: '1.05rem', color: 'rgba(255,255,255,0.7)', lineHeight: 1.7, marginBottom: '2rem' }}>
-                A voluntary benefit that costs nothing to administer and delivers real value to your workforce.
+                A voluntary benefit that&apos;s simple to administer and delivers real value to your workforce.
               </p>
               <Link href="/signup" className="inline-block px-7 py-3.5 rounded-xl font-semibold text-white transition-opacity hover:opacity-90"
                 style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif' }}>
-                Request a Proposal
+                Book a Demo
               </Link>
             </div>
             <div className="space-y-4">
               {[
-                { title: 'No cost to the employer', desc: 'GH Trial is offered as a voluntary employee benefit at no cost to the employer.' },
+                { title: 'Automated onboarding', desc: 'Enrollment and account alerts are handled automatically.' },
                 { title: 'Zero IT setup required', desc: 'Employees self-enroll using their unique Employee ID. No integration needed.' },
                 { title: 'Immediate access', desc: 'Employees have access to legal benefits from day one of enrollment.' },
                 { title: 'Dedicated HR support', desc: 'Our team supports your HR department throughout implementation and beyond.' },
@@ -135,15 +140,23 @@ export default function ProductPage() {
             Ready to add GH Trial to your benefits?
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#26334A', lineHeight: 1.7, marginBottom: '2.5rem' }}>
-            Request a proposal and our team will walk you through everything.
+            Book a demo and our team will walk you through everything.
           </p>
           <Link href="/signup" className="inline-block px-8 py-4 rounded-xl font-semibold text-white text-lg transition-opacity hover:opacity-90"
             style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif' }}>
-            Request a Proposal
+            Book a Demo
           </Link>
           <p className="mt-8 max-w-xl mx-auto" style={{ fontSize: '0.8rem', color: '#26334A', opacity: 0.7, lineHeight: 1.6 }}>
             GH Trial is an AI-powered legal information service and is not a law firm. GH Trial does not provide legal advice or legal representation, and use of GH Trial does not create an attorney-client relationship. GH Trial is available only to employees of enrolled employers.
           </p>
+          <div className="mt-8 max-w-xl mx-auto p-5 rounded-xl text-left" style={{ backgroundColor: '#FEF2F2', border: '1px solid #FECACA' }}>
+            <p className="text-sm mb-2" style={{ color: '#991B1B' }}>
+              If you have a court date, filing deadline, arrest, or other urgent legal matter, contact a licensed attorney or your local legal aid office right away. In an emergency, call 911.
+            </p>
+            <p className="text-sm" style={{ color: '#991B1B' }}>
+              GH Trial&apos;s assistant uses artificial intelligence. AI responses can contain errors. Always verify important information with a licensed attorney.
+            </p>
+          </div>
         </div>
       </section>
 

@@ -16,9 +16,9 @@ export const BUSINESS = {
     line2: 'Dover, DE 19904-2751',
   },
   /** TODO: placeholder — replace with real, verified support number. */
-  phoneDisplay: '(302) 555-0100',
+  phoneDisplay: '(302) 555-0199',
   /** TODO: placeholder — replace with real E.164 support number. */
-  phoneE164: '+13025550100',
+  phoneE164: '+13025550199',
   email: 'support@ghtrial.com',
   website: 'ghtrial.com',
 } as const;

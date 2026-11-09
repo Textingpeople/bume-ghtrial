@@ -25,12 +25,9 @@ export default function HomePage() {
                 <Sparkles className="w-4 h-4" style={{ color: '#E9632B' }} />
                 AI-Powered Legal Information Benefit
               </div>
-              <h1 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 800, fontSize: 'clamp(2.5rem, 5vw, 3.75rem)', lineHeight: 1.1, color: '#1C2E5B', marginBottom: '1.25rem' }}>
+              <h1 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 800, fontSize: 'clamp(2.5rem, 5vw, 3.75rem)', lineHeight: 1.1, color: '#1C2E5B', marginBottom: '1.5rem' }}>
                 Access to legal benefits for every employee.
               </h1>
-              <p style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 600, fontSize: 'clamp(1.25rem, 2.5vw, 1.75rem)', color: '#E9632B', marginBottom: '1.5rem', lineHeight: 1.2 }}>
-                Better outcomes for employers.
-              </p>
               <p style={{ fontSize: '1.1rem', lineHeight: 1.7, color: '#26334A', marginBottom: '2.5rem', maxWidth: '480px' }}>
                 Give your team an AI-powered legal information assistant for life&apos;s everyday legal questions — with automated reminders and instant, plain-language answers. A valuable employee benefit, offered through employers only.
               </p>
@@ -40,7 +37,7 @@ export default function HomePage() {
                   className="px-7 py-3.5 rounded-xl text-white font-semibold transition-opacity hover:opacity-90"
                   style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif', fontSize: '1rem' }}
                 >
-                  Request a Proposal
+                  Book a Demo
                 </Link>
                 <Link
                   href="/about"
@@ -81,6 +78,37 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── AT A GLANCE ── */}
+      <section className="py-16" style={{ backgroundColor: '#DCE8E2' }}>
+        <div className="max-w-6xl mx-auto px-6 lg:px-12">
+          <p className="text-center text-xs font-bold uppercase tracking-widest mb-8" style={{ color: '#1C2E5B' }}>At a Glance</p>
+          <div className="grid md:grid-cols-3 gap-8">
+            <div>
+              <h3 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '1rem', color: '#1C2E5B', marginBottom: '0.5rem' }}>What it is</h3>
+              <p style={{ fontSize: '0.9rem', color: '#26334A', lineHeight: 1.6 }}>
+                An AI-powered legal information benefit offered through employers — not a law firm, insurance plan, or legal advice service.
+              </p>
+            </div>
+            <div>
+              <h3 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '1rem', color: '#1C2E5B', marginBottom: '0.5rem' }}>How it works</h3>
+              <p style={{ fontSize: '0.9rem', color: '#26334A', lineHeight: 1.6 }}>
+                Employees self-enroll with an Employee ID and ask the AI assistant plain-language questions, anytime.
+              </p>
+            </div>
+            <div>
+              <h3 style={{ fontFamily: 'Manrope, sans-serif', fontWeight: 700, fontSize: '1rem', color: '#1C2E5B', marginBottom: '0.5rem' }}>Text alerts</h3>
+              <p style={{ fontSize: '0.9rem', color: '#26334A', lineHeight: 1.6 }}>
+                Optional automated Account Alerts — confirmations, codes, and reminders only. No marketing texts.
+              </p>
+            </div>
+          </div>
+          <div className="flex justify-center gap-6 mt-8">
+            <Link href="/about" className="text-sm font-semibold hover:underline" style={{ color: '#1C2E5B' }}>Learn more about GH Trial →</Link>
+            <Link href="/sms-compliance" className="text-sm font-semibold hover:underline" style={{ color: '#1C2E5B' }}>View SMS program summary →</Link>
           </div>
         </div>
       </section>
@@ -213,12 +241,12 @@ export default function HomePage() {
                 className="inline-block px-7 py-3.5 rounded-xl font-semibold text-white transition-opacity hover:opacity-90"
                 style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif', fontSize: '1rem' }}
               >
-                Request a Proposal
+                Book a Demo
               </Link>
             </div>
             <div className="space-y-5">
               {[
-                { title: 'Competitive employee benefits', desc: 'Stand out as an employer of choice with a benefit employees genuinely value.' },
+                { title: 'Always available', desc: 'Employees can ask the AI assistant questions anytime.' },
                 { title: 'Instant AI-powered answers', desc: 'Employees get plain-language legal information any time, day or night.' },
                 { title: 'Automated notifications', desc: 'Automated reminders and account notifications keep employees informed.' },
                 { title: 'Simple benefit administration', desc: 'Easy to set up, easy to manage. Employees self-enroll using their unique Employee ID.' },
@@ -255,7 +283,7 @@ export default function HomePage() {
             className="inline-block px-8 py-4 rounded-xl font-semibold text-white text-lg transition-opacity hover:opacity-90"
             style={{ backgroundColor: '#E9632B', fontFamily: 'Inter, sans-serif' }}
           >
-            Request a Proposal
+            Book a Demo
           </Link>
           <p className="mt-8 max-w-xl mx-auto" style={{ fontSize: '0.8rem', color: '#26334A', opacity: 0.7, lineHeight: 1.6 }}>
             GH Trial is an AI-powered legal information service and is not a law firm. GH Trial does not provide legal advice or legal representation, and use of GH Trial does not create an attorney-client relationship. GH Trial is available only to employees of enrolled employers.

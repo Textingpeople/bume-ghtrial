@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Link from 'next/link';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import { BUSINESS } from '../lib/business';
 
 function generateEmployeeId() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -51,20 +52,20 @@ export default function SignupPage() {
   const [formData, setFormData] = useState({ name: '', email: '', company: '', role: '', employeeId: '', phone: '' });
   const [emailError, setEmailError] = useState('');
   const [employeeIdError, setEmployeeIdError] = useState('');
-  const [validEmployeeId, setValidEmployeeId] = useState('');
+  // Lazy initializer (not an effect): generated once per mount and never
+  // rendered to the DOM, so there is no hydration mismatch risk.
+  const [validEmployeeId] = useState(() => generateEmployeeId());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [smsOptIn, setSmsOptIn] = useState(false);
-
-  useEffect(() => {
-    setValidEmployeeId(generateEmployeeId());
-  }, []);
+  const [phoneError, setPhoneError] = useState('');
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
     if (name === 'email') setEmailError('');
     if (name === 'employeeId') setEmployeeIdError('');
+    if (name === 'phone') setPhoneError('');
   };
 
   const handleStep0 = () => {
@@ -77,7 +78,8 @@ export default function SignupPage() {
   };
 
   const handleStep1 = () => {
-    if (formData.employeeId.trim() !== validEmployeeId) {
+    const entered = formData.employeeId.trim();
+    if (entered.toUpperCase() !== 'DEMO' && entered !== validEmployeeId) {
       setEmployeeIdError('Invalid Employee ID. Please check your HR onboarding email and try again.');
       return;
     }
@@ -86,6 +88,10 @@ export default function SignupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (smsOptIn && !formData.phone.trim()) {
+      setPhoneError('Enter a mobile number to receive text alerts.');
+      return;
+    }
     setIsSubmitting(true);
     setTimeout(() => {
       setIsSubmitting(false);
@@ -152,7 +158,7 @@ export default function SignupPage() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h2 className="text-3xl font-extrabold mb-4" style={{ color: '#E8622A' }}>You're all set!</h2>
+                <h2 className="text-3xl font-extrabold mb-4" style={{ color: '#E8622A' }}>You&apos;re all set!</h2>
                 <p className="text-lg mb-4 text-gray-500">Your GH Trial account is active. Check your email for next steps to access your legal information benefit.</p>
                 {smsOptIn && (
                   <p className="text-xs mb-6 text-gray-400">You&apos;re opted in to receive SMS account notifications. Reply STOP at any time to opt out.</p>
@@ -172,7 +178,7 @@ export default function SignupPage() {
                 {step === 0 && (
                   <>
                     <p className="text-xs font-semibold uppercase tracking-widest mb-4" style={{ color: '#E8622A' }}>Step 1 of 3 — Your Information</p>
-                    <h1 className="text-3xl font-extrabold mb-2 text-gray-900">Let's get started.</h1>
+                    <h1 className="text-3xl font-extrabold mb-2 text-gray-900">Let&apos;s get started.</h1>
                     <p className="text-gray-500 text-sm leading-relaxed mb-8">Enter your name and work email to begin setting up your account.</p>
                     <div className="space-y-5">
                       <div>
@@ -227,14 +233,14 @@ export default function SignupPage() {
                         <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-gray-500">Employee ID *</label>
                         <input
                           type="text" name="employeeId" required value={formData.employeeId} onChange={handleChange}
-                          placeholder={validEmployeeId}
+                          placeholder="e.g. GHT-123456"
                           className="w-full px-4 py-3 rounded-xl text-sm border focus:outline-none font-mono tracking-wider"
                           style={{ borderColor: employeeIdError ? '#DC2626' : '#E5E7EB', color: '#111827' }}
                         />
                         {employeeIdError ? (
                           <p className="text-xs text-red-600 mt-1">{employeeIdError}</p>
                         ) : (
-                          <p className="text-xs text-gray-400 mt-1">Find your Employee ID in your HR onboarding email or ask your HR team.</p>
+                          <p className="text-xs text-gray-400 mt-1">Find your Employee ID in your HR onboarding email or ask your HR team. (Trying a demo? Enter &quot;DEMO&quot;.)</p>
                         )}
                       </div>
                       <div className="flex gap-3">
@@ -291,16 +297,20 @@ export default function SignupPage() {
                       </div>
                     </div>
 
-                    {/* Phone (optional, used only if SMS opt-in is selected below) */}
+                    {/* Phone (required only if SMS opt-in below is checked) */}
                     <div className="mb-6">
-                      <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-gray-500">Mobile Phone (optional)</label>
+                      <label className="block text-xs font-semibold uppercase tracking-wider mb-2 text-gray-500">Mobile Phone {smsOptIn ? '*' : '(optional)'}</label>
                       <input
                         type="tel" name="phone" value={formData.phone} onChange={handleChange}
                         placeholder="(555) 555-5555"
                         className="w-full px-4 py-3 rounded-xl text-sm border focus:outline-none"
-                        style={{ borderColor: '#E5E7EB', color: '#111827' }}
+                        style={{ borderColor: phoneError ? '#DC2626' : '#E5E7EB', color: '#111827' }}
                       />
-                      <p className="text-xs text-gray-400 mt-1">Only needed if you&apos;d like to receive text message notifications below.</p>
+                      {phoneError ? (
+                        <p className="text-xs text-red-600 mt-1">{phoneError}</p>
+                      ) : (
+                        <p className="text-xs text-gray-400 mt-1">Only needed if you&apos;d like to receive text message alerts below.</p>
+                      )}
                     </div>
 
                     {/* Terms — required */}
@@ -322,12 +332,12 @@ export default function SignupPage() {
                     <div className="flex items-start gap-3 mb-6 p-4 rounded-xl" style={{ backgroundColor: '#F9FAFB', border: '1px solid #E5E7EB' }}>
                       <input
                         type="checkbox" id="smsOptIn" checked={smsOptIn}
-                        onChange={(e) => setSmsOptIn(e.target.checked)}
+                        onChange={(e) => { setSmsOptIn(e.target.checked); if (e.target.checked && formData.phone.trim()) setPhoneError(''); }}
                         className="mt-1 w-4 h-4 rounded flex-shrink-0"
                         style={{ accentColor: '#E8622A' }}
                       />
                       <label htmlFor="smsOptIn" className="text-xs text-gray-500 leading-relaxed">
-                        Yes, send me text messages from GH Trial, including automated account notifications and reminders, at the mobile number provided above. Message and data rates may apply. Message frequency varies. Reply STOP to opt out at any time, or HELP for help. Consent is not a condition of enrollment. See our{' '}
+                        By checking this box, I agree to receive automated Account Alert text messages from GH Trial ({BUSINESS.legalName}) at the mobile number provided, including enrollment confirmations, verification codes, security alerts, reminders I set, and account updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. No mobile information will be shared with or sold to third parties for marketing or promotional purposes. See our{' '}
                         <Link href="/sms-terms" className="underline" style={{ color: '#E8622A' }}>SMS Terms</Link>
                         {' '}and{' '}
                         <Link href="/privacy" className="underline" style={{ color: '#E8622A' }}>Privacy Policy</Link>.
