@@ -337,7 +337,7 @@ export default function SignupPage() {
                         style={{ accentColor: '#E8622A' }}
                       />
                       <label htmlFor="smsOptIn" className="text-xs text-gray-500 leading-relaxed">
-                        By checking this box, I agree to receive automated Account Alert text messages from GH Trial ({BUSINESS.legalName}) at the mobile number provided, including enrollment confirmations, verification codes, security alerts, reminders I set, and account updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Consent is not a condition of purchase. No mobile information will be shared with or sold to third parties for marketing or promotional purposes. See our{' '}
+                        By checking this box, I agree to receive automated Account Alert text messages from GH Trial ({BUSINESS.legalName}) at the mobile number provided, including enrollment confirmations, verification codes, security alerts, reminders I set, and account updates. Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help. Opting in is optional and not a condition of enrollment or purchase. No mobile information will be shared with or sold to third parties for marketing or promotional purposes. See our{' '}
                         <Link href="/sms-terms" className="underline" style={{ color: '#E8622A' }}>SMS Terms</Link>
                         {' '}and{' '}
                         <Link href="/privacy" className="underline" style={{ color: '#E8622A' }}>Privacy Policy</Link>.

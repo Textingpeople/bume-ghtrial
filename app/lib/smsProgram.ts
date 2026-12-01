@@ -27,15 +27,22 @@ export const SMS_DISCLOSURES = [
   'Reply STOP to opt out',
   'Reply START to resubscribe',
   'Reply HELP for help',
-  'Consent is not a condition of purchase',
+  'Opting in is optional and not a condition of enrollment or purchase.',
   'No mobile information will be shared with or sold to third parties or affiliates for marketing or promotional purposes',
   'Text messaging originator opt-in data and consent will not be shared with any third parties',
 ] as const;
 
 /** Exact 4 sample messages — word for word everywhere. */
 export const SMS_SAMPLE_MESSAGES = [
-  'GH Trial: Your account is active. Log in anytime to ask a legal question. Reply HELP for help, STOP to opt out. Msg & data rates may apply.',
-  'GH Trial: Your verification code is 123456. It expires in 10 minutes. Reply STOP to opt out.',
-  'GH Trial: Reminder — you set a reminder for your lease renewal date on Nov 30. View your checklist in your account. Reply STOP to opt out.',
-  "GH Trial: New sign-in to your account. If this wasn't you, contact support@ghtrial.com. Reply STOP to opt out.",
+  'GH Trial: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
+  'GH Trial: Your verification code is 123456. It expires in 10 minutes. Msg & data rates may apply. Reply HELP for help, STOP to cancel.',
+  'GH Trial: Reminder: your lease renewal date is Nov 30. View your checklist at ghtrial.com. Msg & data rates may apply. Reply HELP for help, STOP to cancel.',
+  "GH Trial: New sign-in to your account was detected. If this wasn't you, reset your password at ghtrial.com. Msg & data rates may apply. Reply HELP for help, STOP to cancel.",
 ] as const;
+
+/** Exact keyword auto-replies — word for word everywhere. */
+export const SMS_KEYWORD_RESPONSES = {
+  START: 'GH Trial: You have been successfully subscribed to messages. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel',
+  HELP: 'GH Trial: support@ghtrial.com for help. Message & data rates may apply. Msg frequency varies. Reply HELP for help, STOP to cancel.',
+  STOP: 'GH Trial: You have successfully been unsubscribed & will not receive any more messages from this number. Reply START to resubscribe',
+} as const;

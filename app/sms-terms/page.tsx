@@ -38,7 +38,7 @@ export default function SmsTermsPage() {
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>2. How to Opt In</h2>
           <p className="mb-6" style={{ color: '#6B7280' }}>
-            You may opt in by checking the SMS consent checkbox during account enrollment at {BUSINESS.website}/signup. Opting in is optional and is not a condition of purchase.
+            You may opt in by checking the SMS consent checkbox during account enrollment at {BUSINESS.website}/signup. Opting in is optional and not a condition of enrollment or purchase.
           </p>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>3. Sample Messages</h2>

@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import { BUSINESS } from '../lib/business';
-import { SMS_PROGRAM_NAME, SMS_MESSAGE_TYPES, SMS_NOT_INCLUDED, SMS_PRIVACY_NOTE, SMS_DISCLOSURES, SMS_SAMPLE_MESSAGES } from '../lib/smsProgram';
+import { SMS_PROGRAM_NAME, SMS_MESSAGE_TYPES, SMS_NOT_INCLUDED, SMS_PRIVACY_NOTE, SMS_DISCLOSURES, SMS_SAMPLE_MESSAGES, SMS_KEYWORD_RESPONSES } from '../lib/smsProgram';
 
 export const metadata: Metadata = {
-  title: 'SMS Program Summary — GH Trial',
+  title: 'Carrier & Short Code Program Summary — GH Trial',
 };
 
 export default function SmsCompliancePage() {
@@ -14,8 +14,8 @@ export default function SmsCompliancePage() {
       <Navbar />
       <section className="py-12" style={{ backgroundColor: '#F5F7FA' }}>
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl font-extrabold mb-4" style={{ color: '#1F2937' }}>Carrier &amp; Campaign Compliance Summary</h1>
-          <p className="text-lg" style={{ color: '#6B7280' }}>For wireless carrier, CTIA, and campaign registry (10DLC) review.</p>
+          <h1 className="text-4xl font-extrabold mb-4" style={{ color: '#1F2937' }}>Carrier &amp; Short Code Program Summary</h1>
+          <p className="text-lg" style={{ color: '#6B7280' }}>For wireless carrier and CTIA review.</p>
         </div>
       </section>
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -49,7 +49,7 @@ export default function SmsCompliancePage() {
           <ol className="list-decimal pl-6 mb-6 space-y-2" style={{ color: '#6B7280' }}>
             <li>Employee of an enrolled employer visits {BUSINESS.website}/signup and enters their name, work email, and Employee ID supplied by HR.</li>
             <li>Employee reviews and agrees to the Privacy Policy and Terms of Service (required to enroll).</li>
-            <li>On the same confirmation step, the employee is presented with a separate, unchecked web form SMS consent checkbox describing message types, disclosures, and opt-out/help instructions. SMS consent is optional and not a condition of purchase.</li>
+            <li>On the same confirmation step, the employee is presented with a separate, unchecked web form SMS consent checkbox describing message types, disclosures, and opt-out/help instructions. Opting in is optional and not a condition of enrollment or purchase.</li>
             <li>If checked, the employee&apos;s mobile number and opt-in timestamp are recorded, and a welcome/confirmation message is sent.</li>
           </ol>
 
@@ -67,10 +67,11 @@ export default function SmsCompliancePage() {
           <ul className="list-disc pl-6 mb-4 space-y-2" style={{ color: '#6B7280' }}>
             {SMS_SAMPLE_MESSAGES.map((m) => <li key={m}>&quot;{m}&quot;</li>)}
           </ul>
-          <p className="mb-2 text-sm font-semibold" style={{ color: '#1F2937' }}>HELP and STOP auto-replies:</p>
+          <p className="mb-2 text-sm font-semibold" style={{ color: '#1F2937' }}>START, HELP and STOP auto-replies:</p>
           <ul className="list-disc pl-6 mb-6 space-y-2" style={{ color: '#6B7280' }}>
-            <li>&quot;GH Trial HELP: For support, email {BUSINESS.email} or call {BUSINESS.phoneDisplay}. Reply STOP to opt out.&quot;</li>
-            <li>&quot;GH Trial: You have been unsubscribed and will receive no further messages. Reply START to resubscribe.&quot;</li>
+            <li><strong>START:</strong> &quot;{SMS_KEYWORD_RESPONSES.START}&quot;</li>
+            <li><strong>HELP:</strong> &quot;{SMS_KEYWORD_RESPONSES.HELP}&quot;</li>
+            <li><strong>STOP:</strong> &quot;{SMS_KEYWORD_RESPONSES.STOP}&quot;</li>
           </ul>
 
           <h2 className="text-2xl font-bold mt-8 mb-4" style={{ color: '#1F2937' }}>Disclosures</h2>

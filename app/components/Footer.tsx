@@ -56,7 +56,7 @@ export default function Footer() {
                 { label: 'Privacy Policy', href: '/privacy' },
                 { label: 'Terms of Service', href: '/terms' },
                 { label: 'SMS Terms', href: '/sms-terms' },
-                { label: 'SMS Program Summary', href: '/sms-compliance' },
+                { label: 'Short Code Program Summary', href: '/sms-compliance' },
                 { label: 'Contact', href: '/contact' },
               ].map(item => (
                 <li key={item.href}>
